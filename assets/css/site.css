@@ -411,6 +411,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .note svg{width:18px;height:18px;flex:none;margin-top:.2rem;color:#5E93AA}
 .note strong{color:var(--navy-deep);font-weight:700}
 .note p{margin:0}
+.note.dark{background:var(--navy-deep);border-left-color:var(--red);color:var(--sky)}
+.note.dark svg{color:#fff}
+.note.dark p{color:var(--sky)}
+.note.dark strong{color:#fff}
 
 /* Process (numbered, it is a real sequence) */
 .process{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:p}
