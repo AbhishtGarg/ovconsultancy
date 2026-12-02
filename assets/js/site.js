@@ -28,12 +28,12 @@
   /* ---------- Route board (homepage hero) ---------- */
   var DEST={
     ca:{name:'Canada',code:'YYZ',city:'Toronto',intake:'Jan, May, Sep',dist:'≈ 11,300 km',test:'IELTS or PTE',link:'/country/canada/',label:'Study in Canada'},
-    uk:{name:'United Kingdom',code:'LHR',city:'London',intake:'Sep, Jan',dist:'≈ 6,700 km',test:'IELTS or PTE',link:'/country/uk/',label:'Study in the UK'},
+    uk:{name:'United Kingdom',code:'LHR',city:'London',intake:'Sep, Jan, May; more at some universities',dist:'≈ 6,700 km',test:'IELTS or PTE',link:'/country/uk/',label:'Study in the UK'},
     us:{name:'USA',code:'JFK',city:'New York',intake:'Aug–Sep, Jan',dist:'≈ 11,750 km',test:'IELTS or PTE',link:'/country/usa/',label:'Study in the USA'},
-    au:{name:'Australia',code:'MEL',city:'Melbourne',intake:'Feb, Jul',dist:'≈ 10,200 km',test:'IELTS or PTE',link:'/country/australia/',label:'Study in Australia'},
-    eu:{name:'Europe',code:'FRA',city:'Frankfurt',intake:'Sep–Oct, Feb–Mar',dist:'≈ 6,100 km',test:'IELTS or PTE',link:'/country/europe/',label:'Study in Europe'},
-    as:{name:'Asia',code:'SIN',city:'Singapore',intake:'Varies by country',dist:'≈ 4,150 km',test:'IELTS or PTE',link:'/country/asia/',label:'Study in Asia'},
-    nz:{name:'New Zealand',code:'AKL',city:'Auckland',intake:'Feb, Jul',dist:'≈ 12,500 km',test:'IELTS or PTE',link:'/country/new-zealand/',label:'Study in New Zealand'}
+    au:{name:'Australia',code:'MEL',city:'Melbourne',intake:'Feb, Jul, Sep',dist:'≈ 10,200 km',test:'IELTS or PTE',link:'/country/australia/',label:'Study in Australia'},
+    eu:{name:'Europe',code:'FRA',city:'Frankfurt',intake:'Multiple intakes, varies by university',dist:'',test:'IELTS or PTE',link:'/country/europe/',label:'Study in Europe'},
+    as:{name:'Asia',code:'SIN',city:'Singapore',intake:'Multiple intakes, varies by university',dist:'',test:'IELTS or PTE',link:'/country/asia/',label:'Study in Asia'},
+    nz:{name:'New Zealand',code:'AKL',city:'Auckland',intake:'Feb, Jul, Sep',dist:'≈ 12,500 km',test:'IELTS or PTE',link:'/country/new-zealand/',label:'Study in New Zealand'}
   };
   $$('[data-route-board]').forEach(function(board){
     var plane=$('.plane',board),pass=$('.pass',board),raf;
@@ -43,7 +43,7 @@
       var path=$('.path[data-c="'+c+'"]',board),d=DEST[c];
       $$('.path,.dest',board).forEach(function(el){el.classList.toggle('on',el.getAttribute('data-c')===c)});
       $$('.chip',board).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-c')===c))});
-      f('code').textContent=d.code;f('city').textContent=d.city;f('intake').textContent=d.intake;f('dist').textContent=d.dist;f('test').textContent=d.test;f('name').textContent=d.name;
+      f('code').textContent=d.code;f('city').textContent=d.city;f('intake').textContent=d.intake;f('dist').textContent=d.dist;f('dist').parentNode.style.display=d.dist?'':'none';f('test').textContent=d.test;f('name').textContent=d.name;
       var l=f('link');l.setAttribute('href',OVC.href?OVC.href(d.link):d.link);l.textContent=d.label;
       pass.classList.remove('swap');void pass.offsetWidth;pass.classList.add('swap');
       var len=path.getTotalLength();cancelAnimationFrame(raf);
